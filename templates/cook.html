@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+    <span class="badge">Повар</span>
+    <h2>Панель повара</h2>
+</div>
+
+<div class="card">
+    <h2>📦 Заявка на закупку</h2>
+    <form method="post">
+        <label>Продукт</label>
+        <input name="product" required>
+
+        <label>Количество</label>
+        <input name="quantity" type="number" required>
+
+        <button>Отправить заявку</button>
+    </form>
+</div>
+
+{% endblock %}

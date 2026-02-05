@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+{% if notes %}
+<div class="card">
+    <h2>🔔 Уведомления</h2>
+    {% for n in notes %}
+        <p>{{ n[1] }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="card">
+    <span class="badge">Администратор</span>
+    <h2>Управление системой</h2>
+</div>
+
+<div class="card">
+    <h2>📊 Заявки на закупку</h2>
+    {% for r in req %}
+    <div class="menu-item">
+        <span>{{ r[1] }} — {{ r[2] }} шт</span>
+        {% if r[3] == "ожидает" %}
+    <a href="/approve/{{ r[0] }}"><button>Одобрить</button></a>
+{% else %}
+    <span style="color: green; font-weight: 600;">✔ Одобрено</span>
+{% endif %}
+
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h2>📁 Отчёты</h2>
+    <a href="/report"><button>Скачать CSV</button></a>
+</div>
+
+{% endblock %}
